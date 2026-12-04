@@ -17,8 +17,8 @@ function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(key)) || {};
     const restore = ids => new Set((ids || []).map(id => legacyIds.get(id) || id));
-    return {done: restore(state.done), saved: restore(state.saved), revision: state.revision || {}, status: state.status || {}, notes: state.notes || {}};
-  } catch { return {done: new Set(), saved: new Set(), revision: {}, status: {}, notes: {}}; }
+    return {done: restore(state.done), saved: restore(state.saved), revision: state.revision || {}};
+  } catch { return {done: new Set(), saved: new Set(), revision: {}}; }
 }
 let state = readState();
 let view = 'all';
@@ -30,16 +30,11 @@ const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed'};
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function updateState(group, id, on) {
   state = readState();
-  if (group === 'status' || group === 'done') {
-    const completed = group === 'status' ? on === 'done' : on;
-    if (completed) state.done.add(id); else state.done.delete(id);
-    if (group === 'status' && on && !completed) state.status[id] = on;
-    else delete state.status[id];
-  } else if (group === 'revision' || group === 'notes') {
-    if (on) state[group][id] = on; else delete state[group][id];
+  if (group === 'revision') {
+    if (on) state.revision[id] = on; else delete state.revision[id];
   } else if (on) state[group].add(id); else state[group].delete(id);
   try {
-    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved], revision:state.revision, status:state.status, notes:state.notes}));
+    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved], revision:state.revision}));
   } catch { document.querySelector('footer span').textContent = 'Browser storage unavailable'; }
 }
 function progress() {
@@ -55,27 +50,21 @@ function progress() {
 const platformLogos = {LeetCode: 'leetcode.svg', GeeksforGeeks: 'geeksforgeeks.svg'};
 const difficultyStars = {Basic: 1, Easy: 2, Medium: 3, Hard: 4};
 
-const revisionLabels = {'': 'Not Attempted', revisit: 'Revisit', visited: 'Can Revisit', revised: 'No Revisit Required'};
-const statusLabels = {'': 'Not Attempted', tried: "Tried (couldn't think of logic)", logic: "Logic Done (couldn't code)", code: 'Code Done (but has error)', done: 'Done'};
-
-function trackingSelect(field, caption, labels, selected, id) {
-  const options = Object.entries(labels).map(([value, label]) =>
-    '<option value="' + value + '"' + (value === selected ? ' selected' : '') + '>' + escapeText(label) + '</option>'
-  ).join('');
-  return '<label class="field"><span>' + caption + '</span><select data-' + field + '="' + id + '" data-tone="' + selected + '">' + options + '</select></label>';
-}
+const revisionLabels = {'': 'Not visited', visited: 'Visited', revisit: 'Revisit', revised: 'Revised'};
 
 function row(p) {
   const title = escapeText(p.title);
-  const status = trackingSelect('status', 'Status', statusLabels, state.done.has(p.id) ? 'done' : state.status[p.id] || '', p.id);
-  const revisit = trackingSelect('revision', 'Revisit', revisionLabels, state.revision[p.id] || '', p.id);
-  const notes = '<label class="field"><span>Notes</span><textarea rows="1" data-notes="' + p.id + '">' + escapeText(state.notes[p.id] || '') + '</textarea></label>';
+  const current = state.revision[p.id] || '';
+  const options = Object.entries(revisionLabels).map(([value, label]) =>
+    '<option value="' + value + '"' + (value === current ? ' selected' : '') + '>' + label + '</option>'
+  ).join('');
+  const revision = '<select class="revision" data-revision="' + p.id + '" aria-label="Revision status for ' + title + '">' + options + '</select>';
   const primary = p.platform;
   const level = difficultyStars[p.difficulty];
   const stars = '★'.repeat(level) + '☆'.repeat(4 - level);
   const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
   const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
-  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button><div class="tracking">' + status + notes + revisit + '</div></div>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
 function render() {
@@ -118,17 +107,7 @@ byId('topics').addEventListener('click', event => {
     document.querySelector('[data-save="' + id + '"]')?.focus({preventScroll:true});
   }
 });
-byId('topics').addEventListener('input', event => {
-  if (event.target.dataset.notes) updateState('notes', event.target.dataset.notes, event.target.value);
-});
 byId('topics').addEventListener('change', event => {
-  const statusId = event.target.dataset.status;
-  if (statusId) {
-    updateState('status', statusId, event.target.value);
-    render();
-    document.querySelector('[data-status="' + statusId + '"]')?.focus({preventScroll:true});
-    return;
-  }
   const revisionId = event.target.dataset.revision;
   if (revisionId) {
     updateState('revision', revisionId, event.target.value);

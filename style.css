@@ -11,16 +11,3 @@
 #revisionFilter{margin-left:auto}.listhead{flex-wrap:wrap}.row label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:1050px){.row{flex-wrap:wrap}}
 @media(max-width:700px){.row .revision{grid-column:2;grid-row:3;justify-self:start}.listhead .search{flex-basis:100%}}
-
-.row{flex-wrap:wrap}
-.tracking{flex-basis:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr);gap:12px;padding:0 4px 6px 28px}
-.row .field{display:grid;gap:3px;font-size:.77rem;color:var(--dim);cursor:default;min-width:0}
-.field select,.field textarea{font:inherit;font-size:.86rem;width:100%;min-width:0;border-radius:6px;padding:6px;border:1px solid #555760}
-.field select{background:#35373d;color:#f0f0f3;cursor:pointer}
-.field textarea{background:#191a1d;color:var(--text);resize:vertical;min-height:32px}
-.field [data-tone=tried],.field [data-tone=revisit]{background:#65352c;color:#ffcfbd}
-.field [data-tone=logic],.field [data-tone=visited]{background:#554420;color:#ffe0a4}
-.field [data-tone=code]{background:#293f5e;color:#c8e0ff}
-.field [data-tone=done]{background:#19563e;color:#ccffe4}
-.field [data-tone=revised]{background:#493920;color:#ffe5a5}
-@media(max-width:700px){.row .tracking{grid-column:1/-1;grid-row:3;padding:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.tracking .field{grid-column:auto;grid-row:auto}.tracking .field:has(textarea){grid-column:1/-1;grid-row:2}}
