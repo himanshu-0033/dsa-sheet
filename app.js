@@ -50,12 +50,13 @@ function progress() {
 const platformLogos = {LeetCode: 'leetcode.svg', GeeksforGeeks: 'geeksforgeeks.svg'};
 const difficultyStars = {Basic: 1, Easy: 2, Medium: 3, Hard: 4};
 
-const revisionLabels = {'': 'Not Attempted', revisit: 'Revisit', visited: 'Can Revisit', revised: 'No Revisit Required'};
+const revisionLabels = {revisit: 'Revisit', visited: 'Can Revisit', revised: 'No Revisit Required'};
 
 function row(p) {
   const title = escapeText(p.title);
   const current = state.revision[p.id] || '';
-  const options = Object.entries(revisionLabels).map(([value, label]) =>
+  const placeholder = current ? '' : '<option value="" selected disabled hidden>Select</option>';
+  const options = placeholder + Object.entries(revisionLabels).map(([value, label]) =>
     '<option value="' + value + '"' + (value === current ? ' selected' : '') + '>' + label + '</option>'
   ).join('');
   const revision = '<select class="revision" data-tone="' + current + '" data-revision="' + p.id + '" aria-label="Revision status for ' + title + '">' + options + '</select>';
