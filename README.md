@@ -1,6 +1,6 @@
 # DSA Desk
 
-Himanshu’s personal frontend for Striver’s A2Z DSA Sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
+Himanshu’s personal A2Z DSA practice sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
 
 The bundled curriculum snapshot contains 495 entries from [takeUforward](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet), including 289 LeetCode mappings supplied by the sheet. Some LeetCode links cover a related variation. Use the TUF link for the original exercise.
 

@@ -35,7 +35,7 @@ function updateState(group, id, on) {
 }
 function progress() {
   const count = catalog.filter(p => state.done.has(p.id)).length;
-  const percent = catalog.length ? Math.round(100 * count / catalog.length) : 0;
+  const percent = catalog.length ? Math.round(1000 * count / catalog.length) / 10 : 0;
   byId('progress').value = percent;
   byId('progress').setAttribute('aria-label', 'Overall completion');
   byId('pct').textContent = percent + '%';
