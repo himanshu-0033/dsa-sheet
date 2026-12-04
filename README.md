@@ -1,4 +1,4 @@
-# DSA Desk
+# Himanshu's A2Z DSA Sheet
 
 Himanshu’s personal A2Z DSA practice sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
 
