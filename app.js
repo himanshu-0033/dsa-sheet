@@ -1,0 +1,131 @@
+const paths = {
+  layers: '<path d="m3 8 9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/>',
+  bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  chart: '<path d="M4 4v16h16M8 15v-4m5 4V8m5 7V5"/>',
+  code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'
+};
+function icon(name) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
+const byId = id => document.getElementById(id);
+const key = 'himanshu.dsa-desk.v1';
+function readState() {
+  try {
+    const state = JSON.parse(localStorage.getItem(key)) || {};
+    return {done: new Set(state.done), saved: new Set(state.saved)};
+  } catch { return {done: new Set(), saved: new Set()}; }
+}
+let state = readState();
+let view = 'all';
+let catalog = [];
+let groups = new Map();
+const topicOpen = new Set();
+const sectionOpen = new Set();
+const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed'};
+const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function updateState(group, id, on) {
+  state = readState();
+  if (on) state[group].add(id); else state[group].delete(id);
+  try {
+    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved]}));
+  } catch { document.querySelector('footer span').textContent = 'Browser storage unavailable'; }
+}
+function progress() {
+  const count = catalog.filter(p => state.done.has(p.id)).length;
+  const percent = catalog.length ? Math.round(100 * count / catalog.length) : 0;
+  byId('progress').value = percent;
+  byId('progress').setAttribute('aria-label', 'Overall completion');
+  byId('pct').textContent = percent + '%';
+  byId('ratio').innerHTML = '<b>' + count + '</b> / ' + catalog.length + ' completed';
+  byId('doneCount').textContent = count;
+  byId('savedCount').textContent = catalog.filter(p => state.saved.has(p.id)).length;
+}
+function row(p) {
+  const title = escapeText(p.title);
+  const leetcode = new URL(p.url).hostname.endsWith('leetcode.com');
+  const primary = leetcode ? 'LeetCode' : p.kind === 'learning' ? 'Lesson' : 'Practice';
+  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '">' + text + '</a>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + (leetcode ? link(p.source,'TUF') : '') + link(p.url,primary) + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
+}
+function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
+function render() {
+  progress();
+  const term = byId('search').value.trim().toLowerCase();
+  const filtered = !!term || view !== 'all';
+  let html = '', matches = 0, index = 0;
+  for (const [topic, sections] of groups) {
+    index++;
+    let body = '', items = [], sectionIndex = 0;
+    for (const [section, rows] of sections) {
+      const sid = index + '-' + (++sectionIndex);
+      const visible = rows.filter(p => (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
+      if (!visible.length) continue;
+      items.push(...visible);
+      body += '<details class="section" data-section="' + sid + '" ' + (filtered || sectionOpen.has(sid) ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(visible) + '</span></summary>' + visible.map(row).join('') + '</details>';
+    }
+    if (!items.length) continue;
+    matches += items.length;
+    html += '<details class="topic" data-topic="' + index + '" ' + (filtered || topicOpen.has(String(index)) ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally(items) + '</span></summary>' + body + '</details>';
+  }
+  const empty = term ? 'No entries match your search.' : view === 'saved' ? 'Bookmark an entry to revisit it here.' : 'Check off an entry to see it here.';
+  byId('topics').innerHTML = html || '<div class="empty">' + empty + '</div>';
+  byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching entry' : ' matching entries') : '';
+}
+byId('topics').addEventListener('click', event => {
+  const summary = event.target.closest('summary');
+  if (summary && view === 'all' && !byId('search').value.trim()) {
+    const el = summary.parentElement;
+    const set = el.dataset.topic ? topicOpen : sectionOpen;
+    const id = el.dataset.topic || el.dataset.section;
+    if (el.open) set.delete(id); else set.add(id);
+  }
+  const button = event.target.closest('[data-save]');
+  if (button) {
+    const id = button.dataset.save;
+    updateState('saved', id, !state.saved.has(id));
+    render();
+    document.querySelector('[data-save="' + id + '"]')?.focus({preventScroll:true});
+  }
+});
+byId('topics').addEventListener('change', event => {
+  const id = event.target.dataset.done;
+  if (!id) return;
+  updateState('done', id, event.target.checked);
+  render();
+  byId('p' + id)?.focus({preventScroll:true});
+});
+document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+  view = button.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(el => {
+    el.classList.toggle('active', el === button);
+    el.setAttribute('aria-pressed', String(el === button));
+  });
+  byId('viewTitle').textContent = names[view];
+  byId('crumb').textContent = view === 'all' ? 'Practice sheet' : names[view];
+  byId('search').value = '';
+  render();
+}));
+byId('search').addEventListener('input', render);
+window.addEventListener('storage', e => { if (!e.key || e.key === key) { state = readState(); render(); } });
+async function start() {
+  const response = await fetch('catalog.json');
+  if (!response.ok) throw Error('Catalog unavailable');
+  catalog = await response.json();
+  for (const p of catalog) {
+    p.id = encodeURIComponent(p.id);
+    if (!groups.has(p.topic)) groups.set(p.topic, new Map());
+    const sections = groups.get(p.topic);
+    if (!sections.has(p.section)) sections.set(p.section, []);
+    sections.get(p.section).push(p);
+  }
+  topicOpen.add('1');
+  sectionOpen.add('1-1');
+  byId('topicTotal').textContent = groups.size;
+  byId('total').textContent = catalog.length;
+  render();
+}
+start().catch(() => byId('topics').textContent = 'The practice sheet could not load. Refresh to try again.');
+
