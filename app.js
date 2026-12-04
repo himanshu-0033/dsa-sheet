@@ -17,8 +17,8 @@ function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(key)) || {};
     const restore = ids => new Set((ids || []).map(id => legacyIds.get(id) || id));
-    return {done: restore(state.done), saved: restore(state.saved)};
-  } catch { return {done: new Set(), saved: new Set()}; }
+    return {done: restore(state.done), saved: restore(state.saved), revision: state.revision || {}};
+  } catch { return {done: new Set(), saved: new Set(), revision: {}}; }
 }
 let state = readState();
 let view = 'all';
@@ -30,9 +30,11 @@ const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed'};
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function updateState(group, id, on) {
   state = readState();
-  if (on) state[group].add(id); else state[group].delete(id);
+  if (group === 'revision') {
+    if (on) state.revision[id] = on; else delete state.revision[id];
+  } else if (on) state[group].add(id); else state[group].delete(id);
   try {
-    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved]}));
+    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved], revision:state.revision}));
   } catch { document.querySelector('footer span').textContent = 'Browser storage unavailable'; }
 }
 function progress() {
@@ -45,25 +47,38 @@ function progress() {
   byId('doneCount').textContent = count;
   byId('savedCount').textContent = catalog.filter(p => state.saved.has(p.id)).length;
 }
+const platformLogos = {LeetCode: 'leetcode.svg', GeeksforGeeks: 'geeksforgeeks.svg'};
+const difficultyStars = {Basic: 1, Easy: 2, Medium: 3, Hard: 4};
+
+const revisionLabels = {'': 'Not visited', visited: 'Visited', revisit: 'Revisit', revised: 'Revised'};
+
 function row(p) {
   const title = escapeText(p.title);
+  const current = state.revision[p.id] || '';
+  const options = Object.entries(revisionLabels).map(([value, label]) =>
+    '<option value="' + value + '"' + (value === current ? ' selected' : '') + '>' + label + '</option>'
+  ).join('');
+  const revision = '<select class="revision" data-revision="' + p.id + '" aria-label="Revision status for ' + title + '">' + options + '</select>';
   const primary = p.platform;
-  const difficulty = '<span class="difficulty">' + escapeText(p.difficulty) + '</span>';
-  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '">' + text + '</a>';
-  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
+  const level = difficultyStars[p.difficulty];
+  const stars = '★'.repeat(level) + '☆'.repeat(4 - level);
+  const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
+  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '">' + text + '</a>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
 function render() {
   progress();
   const term = byId('search').value.trim().toLowerCase();
-  const filtered = !!term || view !== 'all';
+  const revisionFilter = byId('revisionFilter').value;
+  const filtered = !!term || view !== 'all' || revisionFilter !== 'all';
   let html = '', matches = 0, index = 0;
   for (const [topic, sections] of groups) {
     index++;
     let body = '', items = [], sectionIndex = 0;
     for (const [section, rows] of sections) {
       const sid = index + '-' + (++sectionIndex);
-      const visible = rows.filter(p => (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
+      const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
       body += '<details class="section" data-section="' + sid + '" ' + (filtered || sectionOpen.has(sid) ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
@@ -72,13 +87,13 @@ function render() {
     matches += items.length;
     html += '<details class="topic" data-topic="' + index + '" ' + (filtered || topicOpen.has(String(index)) ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
-  const empty = term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
+  const empty = revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
   byId('topics').innerHTML = html || '<div class="empty">' + empty + '</div>';
   byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching question' : ' matching questions') : '';
 }
 byId('topics').addEventListener('click', event => {
   const summary = event.target.closest('summary');
-  if (summary && view === 'all' && !byId('search').value.trim()) {
+  if (summary && view === 'all' && byId('revisionFilter').value === 'all' && !byId('search').value.trim()) {
     const el = summary.parentElement;
     const set = el.dataset.topic ? topicOpen : sectionOpen;
     const id = el.dataset.topic || el.dataset.section;
@@ -93,6 +108,14 @@ byId('topics').addEventListener('click', event => {
   }
 });
 byId('topics').addEventListener('change', event => {
+  const revisionId = event.target.dataset.revision;
+  if (revisionId) {
+    updateState('revision', revisionId, event.target.value);
+    render();
+    const select = document.querySelector('[data-revision="' + revisionId + '"]');
+    (select || byId('revisionFilter')).focus({preventScroll:true});
+    return;
+  }
   const id = event.target.dataset.done;
   if (!id) return;
   updateState('done', id, event.target.checked);
@@ -108,8 +131,10 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
   byId('viewTitle').textContent = names[view];
   byId('crumb').textContent = view === 'all' ? 'Practice sheet' : names[view];
   byId('search').value = '';
+  byId('revisionFilter').value = 'all';
   render();
 }));
+byId('revisionFilter').addEventListener('change', render);
 byId('search').addEventListener('input', render);
 window.addEventListener('storage', e => { if (!e.key || e.key === key) { state = readState(); render(); } });
 async function start() {
