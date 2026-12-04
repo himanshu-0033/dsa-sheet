@@ -11,3 +11,9 @@
 #revisionFilter{margin-left:auto}.listhead{flex-wrap:wrap}.row label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:1050px){.row{flex-wrap:wrap}}
 @media(max-width:700px){.row .revision{grid-column:2;grid-row:3;justify-self:start}.listhead .search{flex-basis:100%}}
+
+.row .revision{border:0;border-radius:12px;padding:3px 5px;font-size:.8rem}
+.revision[data-tone=""],.revision option[value=""]{background:#e8e8ea;color:#202124}
+.revision[data-tone="revisit"],.revision option[value="revisit"]{background:#ff8940;color:#25170d}
+.revision[data-tone="visited"],.revision option[value="visited"]{background:#ffe4a1;color:#47300c}
+.revision[data-tone="revised"],.revision option[value="revised"]{background:#493920;color:#ffe4a1}
