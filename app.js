@@ -63,7 +63,7 @@ function row(p) {
   const level = difficultyStars[p.difficulty];
   const stars = '★'.repeat(level) + '☆'.repeat(4 - level);
   const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
-  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '">' + text + '</a>';
+  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
   return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
