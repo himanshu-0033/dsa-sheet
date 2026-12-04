@@ -2,7 +2,9 @@
 
 Himanshu’s personal A2Z DSA practice sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
 
-The bundled curriculum snapshot contains 495 entries from [takeUforward](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet), including 289 LeetCode mappings supplied by the sheet. Some LeetCode links cover a related variation. Use the TUF link for the original exercise.
+The catalog contains 590 distinct practice destinations across 20 topics, with 359 free LeetCode questions and 231 public GeeksforGeeks exercises. It combines the A2Z topic sequence with the supplied practice spreadsheet. The question titles and difficulties follow the linked judges. The sheet excludes lessons and subscription-only links.
+
+After solving a question on either platform, check its box on the sheet. Overall, topic and section counts update immediately. Completed questions and bookmarks persist in the same browser on the same site address.
 
 ## Run locally
 

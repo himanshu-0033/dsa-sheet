@@ -12,10 +12,12 @@ function icon(name) {
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 const byId = id => document.getElementById(id);
 const key = 'himanshu.dsa-desk.v1';
+const legacyIds = new Map();
 function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(key)) || {};
-    return {done: new Set(state.done), saved: new Set(state.saved)};
+    const restore = ids => new Set((ids || []).map(id => legacyIds.get(id) || id));
+    return {done: restore(state.done), saved: restore(state.saved)};
   } catch { return {done: new Set(), saved: new Set()}; }
 }
 let state = readState();
@@ -45,10 +47,10 @@ function progress() {
 }
 function row(p) {
   const title = escapeText(p.title);
-  const leetcode = new URL(p.url).hostname.endsWith('leetcode.com');
-  const primary = leetcode ? 'LeetCode' : p.kind === 'learning' ? 'Lesson' : 'Practice';
+  const primary = p.platform;
+  const difficulty = '<span class="difficulty">' + escapeText(p.difficulty) + '</span>';
   const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '">' + text + '</a>';
-  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + (leetcode ? link(p.source,'TUF') : '') + link(p.url,primary) + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
 function render() {
@@ -64,15 +66,15 @@ function render() {
       const visible = rows.filter(p => (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
-      body += '<details class="section" data-section="' + sid + '" ' + (filtered || sectionOpen.has(sid) ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(visible) + '</span></summary>' + visible.map(row).join('') + '</details>';
+      body += '<details class="section" data-section="' + sid + '" ' + (filtered || sectionOpen.has(sid) ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
     }
     if (!items.length) continue;
     matches += items.length;
-    html += '<details class="topic" data-topic="' + index + '" ' + (filtered || topicOpen.has(String(index)) ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally(items) + '</span></summary>' + body + '</details>';
+    html += '<details class="topic" data-topic="' + index + '" ' + (filtered || topicOpen.has(String(index)) ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
-  const empty = term ? 'No entries match your search.' : view === 'saved' ? 'Bookmark an entry to revisit it here.' : 'Check off an entry to see it here.';
+  const empty = term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
   byId('topics').innerHTML = html || '<div class="empty">' + empty + '</div>';
-  byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching entry' : ' matching entries') : '';
+  byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching question' : ' matching questions') : '';
 }
 byId('topics').addEventListener('click', event => {
   const summary = event.target.closest('summary');
@@ -116,11 +118,13 @@ async function start() {
   catalog = await response.json();
   for (const p of catalog) {
     p.id = encodeURIComponent(p.id);
+    for (const previous of p.previousIds || []) legacyIds.set(encodeURIComponent(previous), p.id);
     if (!groups.has(p.topic)) groups.set(p.topic, new Map());
     const sections = groups.get(p.topic);
     if (!sections.has(p.section)) sections.set(p.section, []);
     sections.get(p.section).push(p);
   }
+  state = readState();
   topicOpen.add('1');
   sectionOpen.add('1-1');
   byId('topicTotal').textContent = groups.size;
