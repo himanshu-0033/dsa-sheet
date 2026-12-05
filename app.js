@@ -71,7 +71,8 @@ function render() {
   progress();
   const term = byId('search').value.trim().toLowerCase();
   const revisionFilter = byId('revisionFilter').value;
-  const filtered = !!term || view !== 'all' || revisionFilter !== 'all';
+  const hasQuery = !!term || revisionFilter !== 'all';
+  const filtered = hasQuery || view !== 'all';
   const context = JSON.stringify([view, term, revisionFilter]);
   const sameView = context === lastAccordionView;
   const openTopic = document.querySelector('.topic[open]')?.dataset.topic;
@@ -86,12 +87,12 @@ function render() {
       const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
-      const expandSection = sameView ? openSections.has(sid) : filtered && !body;
+      const expandSection = sameView ? openSections.has(sid) : hasQuery && !body;
       body += '<details class="section" name="sections-' + index + '" data-section="' + sid + '" ' + (expandSection ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
     }
     if (!items.length) continue;
     matches += items.length;
-    const expandTopic = sameView ? openTopic === String(index) : filtered && !html;
+    const expandTopic = sameView ? openTopic === String(index) : hasQuery && !html;
     html += '<details class="topic" name="practice-topics" data-topic="' + index + '" ' + (expandTopic ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
   const empty = revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
@@ -124,6 +125,7 @@ byId('topics').addEventListener('change', event => {
 });
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   view = button.dataset.view;
+  lastAccordionView = undefined;
   document.querySelectorAll('[data-view]').forEach(el => {
     el.classList.toggle('active', el === button);
     el.setAttribute('aria-pressed', String(el === button));
