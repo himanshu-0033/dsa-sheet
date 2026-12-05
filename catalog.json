@@ -3918,6 +3918,15 @@
     "difficulty": "Medium"
   },
   {
+    "id": "lc-closest-prime-numbers-in-range",
+    "topic": "Maths",
+    "section": "Sieve of Eratosthenes",
+    "title": "Closest Prime Numbers in Range",
+    "url": "https://leetcode.com/problems/closest-prime-numbers-in-range/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
     "id": "gfg-705378",
     "topic": "Arrays",
     "section": "Array Basics",
