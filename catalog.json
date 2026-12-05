@@ -3351,6 +3351,15 @@
     "difficulty": "Medium"
   },
   {
+    "id": "lc-ugly-number-ii",
+    "topic": "Dynamic Programming",
+    "section": "1D DP",
+    "title": "Ugly Number II",
+    "url": "https://leetcode.com/problems/ugly-number-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
     "id": "Dynamic Programming-292",
     "topic": "Dynamic Programming",
     "section": "2D DP",
@@ -3891,6 +3900,24 @@
     "difficulty": "Easy"
   },
   {
+    "id": "lc-prime-pairs-with-target-sum",
+    "topic": "Maths",
+    "section": "Sieve of Eratosthenes",
+    "title": "Prime Pairs With Target Sum",
+    "url": "https://leetcode.com/problems/prime-pairs-with-target-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "lc-find-the-count-of-numbers-which-are-not-special",
+    "topic": "Maths",
+    "section": "Sieve of Eratosthenes",
+    "title": "Find the Count of Numbers Which Are Not Special",
+    "url": "https://leetcode.com/problems/find-the-count-of-numbers-which-are-not-special/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
     "id": "gfg-705378",
     "topic": "Arrays",
     "section": "Array Basics",
@@ -4078,6 +4105,24 @@
     "url": "https://www.geeksforgeeks.org/problems/count-primes-in-range1604/1",
     "platform": "GeeksforGeeks",
     "difficulty": "Medium"
+  },
+  {
+    "id": "lc-ugly-number",
+    "topic": "Maths",
+    "section": "Number Theory Basics",
+    "title": "Ugly Number",
+    "url": "https://leetcode.com/problems/ugly-number/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-number-of-common-factors",
+    "topic": "Maths",
+    "section": "Number Theory Basics",
+    "title": "Number of Common Factors",
+    "url": "https://leetcode.com/problems/number-of-common-factors/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
   },
   {
     "id": "gfg-701299",
