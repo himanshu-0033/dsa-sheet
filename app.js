@@ -24,8 +24,7 @@ let state = readState();
 let view = 'all';
 let catalog = [];
 let groups = new Map();
-const topicOpen = new Set();
-const sectionOpen = new Set();
+let lastAccordionView;
 const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed'};
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function updateState(group, id, on) {
@@ -73,6 +72,11 @@ function render() {
   const term = byId('search').value.trim().toLowerCase();
   const revisionFilter = byId('revisionFilter').value;
   const filtered = !!term || view !== 'all' || revisionFilter !== 'all';
+  const context = JSON.stringify([view, term, revisionFilter]);
+  const sameView = context === lastAccordionView;
+  const openTopic = document.querySelector('.topic[open]')?.dataset.topic;
+  const openSections = new Set(Array.from(document.querySelectorAll('.section[open]'), el => el.dataset.section));
+  lastAccordionView = context;
   let html = '', matches = 0, index = 0;
   for (const [topic, sections] of groups) {
     index++;
@@ -82,24 +86,19 @@ function render() {
       const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
-      body += '<details class="section" data-section="' + sid + '" ' + (filtered || sectionOpen.has(sid) ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
+      const expandSection = sameView ? openSections.has(sid) : !body && (filtered || index === 1);
+      body += '<details class="section" name="sections-' + index + '" data-section="' + sid + '" ' + (expandSection ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
     }
     if (!items.length) continue;
     matches += items.length;
-    html += '<details class="topic" data-topic="' + index + '" ' + (filtered || topicOpen.has(String(index)) ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
+    const expandTopic = sameView ? openTopic === String(index) : !html;
+    html += '<details class="topic" name="practice-topics" data-topic="' + index + '" ' + (expandTopic ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
   const empty = revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
   byId('topics').innerHTML = html || '<div class="empty">' + empty + '</div>';
   byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching question' : ' matching questions') : '';
 }
 byId('topics').addEventListener('click', event => {
-  const summary = event.target.closest('summary');
-  if (summary && view === 'all' && byId('revisionFilter').value === 'all' && !byId('search').value.trim()) {
-    const el = summary.parentElement;
-    const set = el.dataset.topic ? topicOpen : sectionOpen;
-    const id = el.dataset.topic || el.dataset.section;
-    if (el.open) set.delete(id); else set.add(id);
-  }
   const button = event.target.closest('[data-save]');
   if (button) {
     const id = button.dataset.save;
@@ -151,8 +150,6 @@ async function start() {
     sections.get(p.section).push(p);
   }
   state = readState();
-  topicOpen.add('1');
-  sectionOpen.add('1-1');
   byId('topicTotal').textContent = groups.size;
   byId('total').textContent = catalog.length;
   render();
