@@ -86,12 +86,12 @@ function render() {
       const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
-      const expandSection = sameView ? openSections.has(sid) : !body && (filtered || index === 1);
+      const expandSection = sameView ? openSections.has(sid) : filtered && !body;
       body += '<details class="section" name="sections-' + index + '" data-section="' + sid + '" ' + (expandSection ? 'open' : '') + '><summary>' + escapeText(section) + '<span class="count">' + tally(rows) + '</span></summary>' + visible.map(row).join('') + '</details>';
     }
     if (!items.length) continue;
     matches += items.length;
-    const expandTopic = sameView ? openTopic === String(index) : !html;
+    const expandTopic = sameView ? openTopic === String(index) : filtered && !html;
     html += '<details class="topic" name="practice-topics" data-topic="' + index + '" ' + (expandTopic ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
   const empty = revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
