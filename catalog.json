@@ -4125,6 +4125,15 @@
     "difficulty": "Easy"
   },
   {
+    "id": "lc-count-ways-to-make-array-with-product",
+    "topic": "Maths",
+    "section": "Number Theory Basics",
+    "title": "Count Ways to Make Array With Product",
+    "url": "https://leetcode.com/problems/count-ways-to-make-array-with-product/",
+    "platform": "LeetCode",
+    "difficulty": "Hard"
+  },
+  {
     "id": "gfg-701299",
     "topic": "Strings (Basic and Medium)",
     "section": "String Fundamentals",
