@@ -97,6 +97,89 @@ const phases = [
     ['Bit manipulation', inTopic('Bit Manipulation'), 'Trace a small number in binary. Identify which bits must be tested, toggled or counted.']
   ]
 ];
+const guidedDrills = [
+  [
+    "Opposite-end pointers",
+    "Start at opposite ends. Explain why moving one endpoint cannot discard a better pair."
+  ],
+  [
+    "Read and write pointers",
+    "Let the read pointer inspect every item while the write pointer marks the next kept position."
+  ],
+  [
+    "Partitioning",
+    "Draw the boundaries between the groups. After a swap, decide which value still needs inspection."
+  ],
+  [
+    "Fixed windows",
+    "Track the change when one item enters and another leaves a window of length k."
+  ],
+  [
+    "Variable windows",
+    "Expand the right boundary, then restore the constraint before recording a valid window."
+  ],
+  [
+    "Monotonic deque",
+    "Keep candidate indices in order of usefulness and drop expired indices from the front."
+  ],
+  [
+    "Prefix aggregates",
+    "Store the sum before each index. For exact targets, count earlier prefix totals that complete the difference."
+  ],
+  [
+    "Prefix XOR",
+    "XOR cancels repeated values. Combine two prefixes to isolate a range."
+  ],
+  [
+    "2D prefix sums",
+    "Draw four prefix rectangles. Subtract the two outside strips and restore their overlap."
+  ],
+  [
+    "Subarray state",
+    "Define the best segment ending here. For products, a negative number can exchange the minimum and maximum."
+  ],
+  [
+    "Search by index",
+    "Track the possible index range and test both boundaries after each update."
+  ],
+  [
+    "Search by answer",
+    "Write a feasibility test for a candidate answer. Identify which direction stays feasible."
+  ],
+  [
+    "Covering windows",
+    "Track required counts. Once coverage holds, try removing the leftmost item."
+  ],
+  [
+    "Anagrams and frequencies",
+    "Compare character counts. For a moving window, update the two letters that changed."
+  ],
+  [
+    "Palindrome structure",
+    "Test mirrored characters or expand around a center. Consider even and odd lengths separately."
+  ],
+  [
+    "String reversal and rotation",
+    "Mark the boundaries of a word or block before moving its characters."
+  ],
+  [
+    "Runs and encoding",
+    "Choose a representation that preserves boundaries. Trace repeated and empty values."
+  ],
+  [
+    "KMP and borders",
+    "Reuse the longest matched prefix that is also a suffix when a mismatch occurs."
+  ],
+  [
+    "Rolling hash",
+    "Update the fingerprint as a window moves. Check how a collision affects correctness."
+  ],
+  [
+    "Z algorithm",
+    "For each position, measure its common prefix with the full string. Use a separator for pattern searches."
+  ]
+];
+phases.push(guidedDrills.map(([name, cue]) => [name, p => p.drills?.includes(name), cue]));
 let currentStep = phases[0][0];
 let practiceSet = null;
 function stepNoteKey() { return key + '.roadmap-note.' + currentStep[0]; }
@@ -116,7 +199,7 @@ function selectStep(step) {
 phases.forEach((steps, index) => {
   const phase = document.createElement('section');
   const heading = document.createElement('h3');
-  heading.textContent = index === 0 ? 'Phase 1 · Foundations' : 'Phase 2 · Algorithms';
+  heading.textContent = ['Phase 1 · Foundations', 'Phase 2 · Algorithms', 'Array and string pattern drills'][index];
   phase.append(heading);
   for (const step of steps) {
     const button = document.createElement('button');

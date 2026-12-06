@@ -18,3 +18,5 @@
 .roadmap-phases button[aria-pressed=true],.study-actions button:first-child{border-color:#ae7155;color:#ffc4a7;background:#382b25}
 .study-step{margin-top:12px}.study-step p{color:var(--dim);margin:0 0 10px}.study-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.study-actions span,.study-step label{font-size:.88rem;color:var(--dim)}.study-step label{display:block;margin:14px 0 4px}.study-step textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;resize:vertical}
 @media(max-width:760px){.roadmap-phases{grid-template-columns:1fr}nav{flex-wrap:wrap}}
+
+.study-guides{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 12px;padding:12px 18px}.study-guides summary{justify-content:space-between}.study-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 20px;padding:0;list-style:none}.study-guides a{color:var(--orange)}.roadmap-phases section:last-child{grid-column:1/-1}

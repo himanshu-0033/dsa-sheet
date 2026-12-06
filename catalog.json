@@ -402,6 +402,10 @@
     "difficulty": "Easy",
     "previousIds": [
       "Beginner Problems-383"
+    ],
+    "drills": [
+      "Opposite-end pointers",
+      "String reversal and rotation"
     ]
   },
   {
@@ -414,6 +418,10 @@
     "difficulty": "Easy",
     "previousIds": [
       "Beginner Problems-378"
+    ],
+    "drills": [
+      "Opposite-end pointers",
+      "Palindrome structure"
     ]
   },
   {
@@ -450,7 +458,10 @@
     "title": "Rotate String",
     "url": "https://leetcode.com/problems/rotate-string/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "String reversal and rotation"
+    ]
   },
   {
     "id": "Beginner Problems-400",
@@ -459,7 +470,10 @@
     "title": "Valid Anagram",
     "url": "https://leetcode.com/problems/valid-anagram/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Anagrams and frequencies"
+    ]
   },
   {
     "id": "Beginner Problems-399",
@@ -612,7 +626,10 @@
     "title": "Move Zeroes",
     "url": "https://leetcode.com/problems/move-zeroes/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Read and write pointers"
+    ]
   },
   {
     "id": "Arrays-47",
@@ -621,7 +638,10 @@
     "title": "Remove Duplicates from Sorted Array",
     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Read and write pointers"
+    ]
   },
   {
     "id": "Arrays-44",
@@ -747,7 +767,10 @@
     "title": "3Sum",
     "url": "https://leetcode.com/problems/3sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Opposite-end pointers"
+    ]
   },
   {
     "id": "Arrays-28",
@@ -756,7 +779,10 @@
     "title": "4Sum",
     "url": "https://leetcode.com/problems/4sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Opposite-end pointers"
+    ]
   },
   {
     "id": "Arrays-36",
@@ -765,7 +791,10 @@
     "title": "Sort Colors",
     "url": "https://leetcode.com/problems/sort-colors/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Partitioning"
+    ]
   },
   {
     "id": "Arrays-29",
@@ -774,7 +803,10 @@
     "title": "Maximum Subarray",
     "url": "https://leetcode.com/problems/maximum-subarray/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
   },
   {
     "id": "Arrays-31",
@@ -828,7 +860,10 @@
     "title": "Maximum Product Subarray",
     "url": "https://leetcode.com/problems/maximum-product-subarray/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
   },
   {
     "id": "Arrays-25",
@@ -864,7 +899,10 @@
     "title": "Largest Subarray with 0 Sum",
     "url": "https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1",
     "platform": "GeeksforGeeks",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
   },
   {
     "id": "Hashing-561",
@@ -873,7 +911,10 @@
     "title": "Subarray Sum Equals K",
     "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "Hashing-562",
@@ -882,7 +923,10 @@
     "title": "Count Subarrays with XOR",
     "url": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1",
     "platform": "GeeksforGeeks",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix XOR"
+    ]
   },
   {
     "id": "Binary Search-81",
@@ -891,7 +935,10 @@
     "title": "Binary Search",
     "url": "https://leetcode.com/problems/binary-search/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-80",
@@ -936,7 +983,10 @@
     "title": "Find First and Last Position of Element in Sorted Array",
     "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-87",
@@ -945,7 +995,10 @@
     "title": "Search in Rotated Sorted Array",
     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-88",
@@ -954,7 +1007,10 @@
     "title": "Search in Rotated Sorted Array II",
     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-83",
@@ -963,7 +1019,10 @@
     "title": "Find Minimum in Rotated Sorted Array",
     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-84",
@@ -1026,7 +1085,10 @@
     "title": "Koko Eating Bananas",
     "url": "https://leetcode.com/problems/koko-eating-bananas/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by answer"
+    ]
   },
   {
     "id": "Binary Search-95",
@@ -1044,7 +1106,10 @@
     "title": "Capacity To Ship Packages Within D Days",
     "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by answer"
+    ]
   },
   {
     "id": "Binary Search-600",
@@ -1066,6 +1131,9 @@
     "previousIds": [
       "Binary Search-74",
       "Binary Search-79"
+    ],
+    "drills": [
+      "Search by answer"
     ]
   },
   {
@@ -1084,7 +1152,10 @@
     "title": "Find Peak Element",
     "url": "https://leetcode.com/problems/find-peak-element/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-77",
@@ -1129,7 +1200,10 @@
     "title": "Search a 2D Matrix",
     "url": "https://leetcode.com/problems/search-a-2d-matrix/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-68",
@@ -1138,7 +1212,10 @@
     "title": "Search a 2D Matrix II",
     "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Search by index"
+    ]
   },
   {
     "id": "Binary Search-65",
@@ -1210,7 +1287,10 @@
     "title": "Longest Palindromic Substring",
     "url": "https://leetcode.com/problems/longest-palindromic-substring/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Palindrome structure"
+    ]
   },
   {
     "id": "Strings (Basic and Medium)-993",
@@ -1850,7 +1930,10 @@
     "title": "Single Number",
     "url": "https://leetcode.com/problems/single-number/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Prefix XOR"
+    ]
   },
   {
     "id": "Bit Manipulation-144",
@@ -2030,7 +2113,10 @@
     "title": "Longest Substring Without Repeating Characters",
     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-930",
@@ -2039,7 +2125,10 @@
     "title": "Max Consecutive Ones III",
     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-926",
@@ -2048,7 +2137,10 @@
     "title": "Fruit Into Baskets",
     "url": "https://leetcode.com/problems/fruit-into-baskets/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-927",
@@ -2057,7 +2149,10 @@
     "title": "Longest Repeating Character Replacement",
     "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-931",
@@ -2066,7 +2161,11 @@
     "title": "Minimum Window Substring",
     "url": "https://leetcode.com/problems/minimum-window-substring/",
     "platform": "LeetCode",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Variable windows",
+      "Covering windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-754",
@@ -2093,7 +2192,10 @@
     "title": "Binary Subarrays With Sum",
     "url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Sliding Window / 2 Pointer-924",
@@ -2111,7 +2213,10 @@
     "title": "Subarrays with K Different Integers",
     "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
     "platform": "LeetCode",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "Stack / Queues-390",
@@ -2309,7 +2414,11 @@
     "title": "Sliding Window Maximum",
     "url": "https://leetcode.com/problems/sliding-window-maximum/",
     "platform": "LeetCode",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Fixed windows",
+      "Monotonic deque"
+    ]
   },
   {
     "id": "Stack / Queues-965",
@@ -2318,7 +2427,10 @@
     "title": "Trapping Rain Water",
     "url": "https://leetcode.com/problems/trapping-rain-water/",
     "platform": "LeetCode",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Opposite-end pointers"
+    ]
   },
   {
     "id": "Stack / Queues-959",
@@ -3816,7 +3928,10 @@
     "title": "Reverse Words in a String",
     "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "String reversal and rotation"
+    ]
   },
   {
     "id": "Strings (Advanced Algo)-983",
@@ -3834,7 +3949,10 @@
     "title": "Count and Say",
     "url": "https://leetcode.com/problems/count-and-say/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Runs and encoding"
+    ]
   },
   {
     "id": "Strings (Advanced Algo)-979",
@@ -3852,7 +3970,10 @@
     "title": "Search Pattern",
     "url": "https://www.geeksforgeeks.org/problems/search-pattern0205/1",
     "platform": "GeeksforGeeks",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Z algorithm"
+    ]
   },
   {
     "id": "Strings (Advanced Algo)-977",
@@ -3870,7 +3991,11 @@
     "title": "Shortest Palindrome",
     "url": "https://leetcode.com/problems/shortest-palindrome/",
     "platform": "LeetCode",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "drills": [
+      "Palindrome structure",
+      "KMP and borders"
+    ]
   },
   {
     "id": "Strings (Advanced Algo)-978",
@@ -3880,6 +4005,103 @@
     "url": "https://leetcode.com/problems/longest-happy-prefix/",
     "platform": "LeetCode",
     "difficulty": "Hard"
+  },
+  {
+    "id": "lc-find-the-index-of-the-first-occurrence-in-a-string",
+    "topic": "Strings (Advanced Algo)",
+    "section": "KMP and borders",
+    "title": "Find the Index of the First Occurrence in a String",
+    "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "KMP and borders",
+      "Z algorithm"
+    ]
+  },
+  {
+    "id": "lc-repeated-substring-pattern",
+    "topic": "Strings (Advanced Algo)",
+    "section": "KMP and borders",
+    "title": "Repeated Substring Pattern",
+    "url": "https://leetcode.com/problems/repeated-substring-pattern/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "KMP and borders"
+    ]
+  },
+  {
+    "id": "lc-string-matching-in-an-array",
+    "topic": "Strings (Advanced Algo)",
+    "section": "KMP and borders",
+    "title": "String Matching in an Array",
+    "url": "https://leetcode.com/problems/string-matching-in-an-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "KMP and borders"
+    ]
+  },
+  {
+    "id": "lc-find-all-good-strings",
+    "topic": "Strings (Advanced Algo)",
+    "section": "KMP and borders",
+    "title": "Find All Good Strings",
+    "url": "https://leetcode.com/problems/find-all-good-strings/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "KMP and borders"
+    ]
+  },
+  {
+    "id": "lc-repeated-dna-sequences",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Rolling hash",
+    "title": "Repeated DNA Sequences",
+    "url": "https://leetcode.com/problems/repeated-dna-sequences/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Rolling hash"
+    ]
+  },
+  {
+    "id": "lc-longest-duplicate-substring",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Rolling hash",
+    "title": "Longest Duplicate Substring",
+    "url": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Rolling hash"
+    ]
+  },
+  {
+    "id": "gfg-706183",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Rolling hash",
+    "title": "Search Pattern (Rabin-Karp Algorithm)",
+    "url": "https://www.geeksforgeeks.org/problems/search-pattern-rabin-karp-algorithm--141631/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Hard",
+    "drills": [
+      "Rolling hash"
+    ]
+  },
+  {
+    "id": "gfg-709865",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Z algorithm",
+    "title": "Minimum Front Insertion for Palindrome",
+    "url": "https://www.geeksforgeeks.org/problems/minimum-characters-to-be-added-at-front-to-make-string-palindrome/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Hard",
+    "drills": [
+      "Z algorithm"
+    ]
   },
   {
     "id": "Maths-653",
@@ -3996,7 +4218,10 @@
     "title": "Wiggle Sort II",
     "url": "https://leetcode.com/problems/wiggle-sort-ii/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Partitioning"
+    ]
   },
   {
     "id": "gfg-706105",
@@ -4195,6 +4420,102 @@
     "url": "https://www.geeksforgeeks.org/problems/multiply-two-strings/1",
     "platform": "GeeksforGeeks",
     "difficulty": "Medium"
+  },
+  {
+    "id": "gfg-700447",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Anagrams and frequencies",
+    "title": "k-Anagram",
+    "url": "https://www.geeksforgeeks.org/problems/check-if-two-strings-are-k-anagrams-or-not/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Medium",
+    "drills": [
+      "Anagrams and frequencies"
+    ]
+  },
+  {
+    "id": "lc-valid-palindrome-ii",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Palindrome structure",
+    "title": "Valid Palindrome II",
+    "url": "https://leetcode.com/problems/valid-palindrome-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Palindrome structure"
+    ]
+  },
+  {
+    "id": "lc-palindromic-substrings",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Palindrome structure",
+    "title": "Palindromic Substrings",
+    "url": "https://leetcode.com/problems/palindromic-substrings/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Palindrome structure"
+    ]
+  },
+  {
+    "id": "lc-reverse-string-ii",
+    "topic": "Strings (Basic and Medium)",
+    "section": "String reversal and rotation",
+    "title": "Reverse String II",
+    "url": "https://leetcode.com/problems/reverse-string-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "String reversal and rotation"
+    ]
+  },
+  {
+    "id": "lc-reverse-words-in-a-string-iii",
+    "topic": "Strings (Basic and Medium)",
+    "section": "String reversal and rotation",
+    "title": "Reverse Words in a String III",
+    "url": "https://leetcode.com/problems/reverse-words-in-a-string-iii/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "String reversal and rotation"
+    ]
+  },
+  {
+    "id": "lc-string-compression",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Runs and encoding",
+    "title": "String Compression",
+    "url": "https://leetcode.com/problems/string-compression/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Runs and encoding"
+    ]
+  },
+  {
+    "id": "gfg-700243",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Runs and encoding",
+    "title": "Run Length Encoding",
+    "url": "https://www.geeksforgeeks.org/problems/run-length-encoding/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Easy",
+    "drills": [
+      "Runs and encoding"
+    ]
+  },
+  {
+    "id": "gfg-875952",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Runs and encoding",
+    "title": "Encode and Decode Strings",
+    "url": "https://www.geeksforgeeks.org/problems/encode-and-decode-strings/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Medium",
+    "drills": [
+      "Runs and encoding"
+    ]
   },
   {
     "id": "gfg-889109",
@@ -4635,7 +4956,10 @@
     "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
     "url": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Monotonic deque"
+    ]
   },
   {
     "id": "lc-constrained-subsequence-sum",
@@ -4645,6 +4969,30 @@
     "url": "https://leetcode.com/problems/constrained-subsequence-sum/",
     "platform": "LeetCode",
     "difficulty": "Hard"
+  },
+  {
+    "id": "lc-jump-game-vi",
+    "topic": "Stack / Queues",
+    "section": "Monotonic deque",
+    "title": "Jump Game VI",
+    "url": "https://leetcode.com/problems/jump-game-vi/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Monotonic deque"
+    ]
+  },
+  {
+    "id": "lc-max-value-of-equation",
+    "topic": "Stack / Queues",
+    "section": "Monotonic deque",
+    "title": "Max Value of Equation",
+    "url": "https://leetcode.com/problems/max-value-of-equation/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Monotonic deque"
+    ]
   },
   {
     "id": "gfg-700193",
@@ -4851,7 +5199,10 @@
     "title": "Group Anagrams",
     "url": "https://leetcode.com/problems/group-anagrams/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Anagrams and frequencies"
+    ]
   },
   {
     "id": "lc-contiguous-array",
@@ -4860,7 +5211,10 @@
     "title": "Contiguous Array",
     "url": "https://leetcode.com/problems/contiguous-array/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "lc-subarray-sums-divisible-by-k",
@@ -4878,7 +5232,10 @@
     "title": "Continuous Subarray Sum",
     "url": "https://leetcode.com/problems/continuous-subarray-sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "lc-last-stone-weight",
@@ -4941,7 +5298,10 @@
     "title": "Range Sum Query - Immutable",
     "url": "https://leetcode.com/problems/range-sum-query-immutable/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "lc-find-pivot-index",
@@ -4950,7 +5310,10 @@
     "title": "Find Pivot Index",
     "url": "https://leetcode.com/problems/find-pivot-index/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "lc-product-of-array-except-self",
@@ -4959,7 +5322,11 @@
     "title": "Product of Array Except Self",
     "url": "https://leetcode.com/problems/product-of-array-except-self/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates",
+      "Subarray state"
+    ]
   },
   {
     "id": "lc-corporate-flight-bookings",
@@ -4977,7 +5344,10 @@
     "title": "Range Sum Query 2D - Immutable",
     "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "2D prefix sums"
+    ]
   },
   {
     "id": "lc-matrix-block-sum",
@@ -4986,7 +5356,10 @@
     "title": "Matrix Block Sum",
     "url": "https://leetcode.com/problems/matrix-block-sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "2D prefix sums"
+    ]
   },
   {
     "id": "gfg-706062",
@@ -5004,7 +5377,190 @@
     "title": "Maximum Sum Circular Subarray",
     "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
+  },
+  {
+    "id": "lc-remove-duplicates-from-sorted-array-ii",
+    "topic": "Arrays",
+    "section": "Read and write pointers",
+    "title": "Remove Duplicates from Sorted Array II",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Read and write pointers"
+    ]
+  },
+  {
+    "id": "lc-remove-element",
+    "topic": "Arrays",
+    "section": "Read and write pointers",
+    "title": "Remove Element",
+    "url": "https://leetcode.com/problems/remove-element/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Read and write pointers"
+    ]
+  },
+  {
+    "id": "lc-squares-of-a-sorted-array",
+    "topic": "Arrays",
+    "section": "Read and write pointers",
+    "title": "Squares of a Sorted Array",
+    "url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Read and write pointers"
+    ]
+  },
+  {
+    "id": "lc-find-the-duplicate-number",
+    "topic": "Arrays",
+    "section": "Read and write pointers",
+    "title": "Find the Duplicate Number",
+    "url": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Read and write pointers"
+    ]
+  },
+  {
+    "id": "lc-sort-array-by-parity",
+    "topic": "Arrays",
+    "section": "Partitioning",
+    "title": "Sort Array By Parity",
+    "url": "https://leetcode.com/problems/sort-array-by-parity/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Partitioning"
+    ]
+  },
+  {
+    "id": "lc-partition-array-according-to-given-pivot",
+    "topic": "Arrays",
+    "section": "Partitioning",
+    "title": "Partition Array According to Given Pivot",
+    "url": "https://leetcode.com/problems/partition-array-according-to-given-pivot/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Partitioning"
+    ]
+  },
+  {
+    "id": "lc-count-of-range-sum",
+    "topic": "Arrays",
+    "section": "Prefix aggregates",
+    "title": "Count of Range Sum",
+    "url": "https://leetcode.com/problems/count-of-range-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Prefix aggregates"
+    ]
+  },
+  {
+    "id": "lc-xor-queries-of-a-subarray",
+    "topic": "Arrays",
+    "section": "Prefix XOR",
+    "title": "XOR Queries of a Subarray",
+    "url": "https://leetcode.com/problems/xor-queries-of-a-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix XOR"
+    ]
+  },
+  {
+    "id": "lc-count-triplets-that-can-form-two-arrays-of-equal-xor",
+    "topic": "Arrays",
+    "section": "Prefix XOR",
+    "title": "Count Triplets That Can Form Two Arrays of Equal XOR",
+    "url": "https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix XOR"
+    ]
+  },
+  {
+    "id": "lc-number-of-submatrices-that-sum-to-target",
+    "topic": "Arrays",
+    "section": "2D prefix sums",
+    "title": "Number of Submatrices That Sum to Target",
+    "url": "https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "2D prefix sums"
+    ]
+  },
+  {
+    "id": "lc-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold",
+    "topic": "Arrays",
+    "section": "2D prefix sums",
+    "title": "Maximum Side Length of a Square with Sum Less than or Equal to Threshold",
+    "url": "https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "2D prefix sums"
+    ]
+  },
+  {
+    "id": "lc-maximum-absolute-sum-of-any-subarray",
+    "topic": "Arrays",
+    "section": "Subarray state",
+    "title": "Maximum Absolute Sum of Any Subarray",
+    "url": "https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
+  },
+  {
+    "id": "lc-longest-turbulent-subarray",
+    "topic": "Arrays",
+    "section": "Subarray state",
+    "title": "Longest Turbulent Subarray",
+    "url": "https://leetcode.com/problems/longest-turbulent-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
+  },
+  {
+    "id": "lc-maximum-product-of-three-numbers",
+    "topic": "Arrays",
+    "section": "Subarray state",
+    "title": "Maximum Product of Three Numbers",
+    "url": "https://leetcode.com/problems/maximum-product-of-three-numbers/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Subarray state"
+    ]
+  },
+  {
+    "id": "lc-number-of-subarrays-with-bounded-maximum",
+    "topic": "Arrays",
+    "section": "Subarray state",
+    "title": "Number of Subarrays with Bounded Maximum",
+    "url": "https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Subarray state"
+    ]
   },
   {
     "id": "lc-two-sum-ii-input-array-is-sorted",
@@ -5013,7 +5569,10 @@
     "title": "Two Sum II - Input Array Is Sorted",
     "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Opposite-end pointers"
+    ]
   },
   {
     "id": "lc-container-with-most-water",
@@ -5022,7 +5581,10 @@
     "title": "Container With Most Water",
     "url": "https://leetcode.com/problems/container-with-most-water/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Opposite-end pointers"
+    ]
   },
   {
     "id": "lc-maximum-average-subarray-i",
@@ -5031,7 +5593,10 @@
     "title": "Maximum Average Subarray I",
     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
     "platform": "LeetCode",
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "drills": [
+      "Fixed windows"
+    ]
   },
   {
     "id": "lc-maximum-sum-of-distinct-subarrays-with-length-k",
@@ -5040,7 +5605,10 @@
     "title": "Maximum Sum of Distinct Subarrays With Length K",
     "url": "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Fixed windows"
+    ]
   },
   {
     "id": "lc-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
@@ -5067,7 +5635,11 @@
     "title": "Find All Anagrams in a String",
     "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Fixed windows",
+      "Anagrams and frequencies"
+    ]
   },
   {
     "id": "lc-permutation-in-string",
@@ -5076,7 +5648,11 @@
     "title": "Permutation in String",
     "url": "https://leetcode.com/problems/permutation-in-string/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Fixed windows",
+      "Anagrams and frequencies"
+    ]
   },
   {
     "id": "lc-minimum-size-subarray-sum",
@@ -5085,7 +5661,10 @@
     "title": "Minimum Size Subarray Sum",
     "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
     "platform": "LeetCode",
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
   },
   {
     "id": "lc-maximum-erasure-value",
@@ -5095,6 +5674,42 @@
     "url": "https://leetcode.com/problems/maximum-erasure-value/",
     "platform": "LeetCode",
     "difficulty": "Medium"
+  },
+  {
+    "id": "gfg-704976",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Opposite-end pointers",
+    "title": "Min Diff Pair",
+    "url": "https://www.geeksforgeeks.org/problems/minimum-difference-pair5444/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Easy",
+    "drills": [
+      "Opposite-end pointers"
+    ]
+  },
+  {
+    "id": "gfg-701310",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Covering windows",
+    "title": "Smallest Window with All",
+    "url": "https://www.geeksforgeeks.org/problems/smallest-window-in-a-string-containing-all-the-characters-of-another-string-1587115621/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Hard",
+    "drills": [
+      "Covering windows"
+    ]
+  },
+  {
+    "id": "lc-smallest-range-covering-elements-from-k-lists",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Covering windows",
+    "title": "Smallest Range Covering Elements from K Lists",
+    "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Covering windows"
+    ]
   },
   {
     "id": "lc-number-of-even-and-odd-bits",
