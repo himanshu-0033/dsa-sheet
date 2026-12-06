@@ -59,12 +59,15 @@ function row(p) {
     '<option value="' + value + '"' + (value === current ? ' selected' : '') + '>' + label + '</option>'
   ).join('');
   const revision = '<select class="revision" data-tone="' + current + '" data-revision="' + p.id + '" aria-label="Revision status for ' + title + '">' + options + '</select>';
+  const containerHint = p.container
+    ? '<small class="container-hint"><code>' + escapeText(p.container) + '</code> ' + escapeText(p.exercise) + '</small>'
+    : '';
   const primary = p.platform;
   const level = difficultyStars[p.difficulty];
   const stars = '★'.repeat(level) + '☆'.repeat(4 - level);
   const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
   const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
-  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + containerHint + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 const inTopic = (...names) => p => names.includes(p.topic);
 const inSection = (topic, pattern) => p => p.topic === topic && pattern.test(p.section);
@@ -254,7 +257,7 @@ function render() {
     let body = '', items = [], sectionIndex = 0;
     for (const [section, rows] of sections) {
       const sid = index + '-' + (++sectionIndex);
-      const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (studying ? currentStep[1](p) && (!practiceSet || practiceSet.has(p.id)) : view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
+      const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (studying ? currentStep[1](p) && (!practiceSet || practiceSet.has(p.id)) : view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title + ' ' + (p.container || '')).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
       const expandSection = sameView ? openSections.has(sid) : hasQuery && !body;
