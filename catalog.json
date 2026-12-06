@@ -4116,6 +4116,15 @@
     ]
   },
   {
+    "id": "lc-longest-substring-of-one-repeating-character",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Segment Trees",
+    "title": "Longest Substring of One Repeating Character",
+    "url": "https://leetcode.com/problems/longest-substring-of-one-repeating-character/",
+    "platform": "LeetCode",
+    "difficulty": "Hard"
+  },
+  {
     "id": "Maths-653",
     "topic": "Maths",
     "section": "Sieve of Eratosthenes",
@@ -5780,6 +5789,18 @@
     "url": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
     "platform": "LeetCode",
     "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
+  },
+  {
+    "id": "lc-minimum-number-of-operations-to-make-array-continuous",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Variable Size Sliding Window",
+    "title": "Minimum Number of Operations to Make Array Continuous",
+    "url": "https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
     "drills": [
       "Variable windows"
     ]
