@@ -770,7 +770,7 @@
   {
     "id": "Arrays-29",
     "topic": "Arrays",
-    "section": "FAQs(Medium)",
+    "section": "Kadane and Subarray Sums",
     "title": "Maximum Subarray",
     "url": "https://leetcode.com/problems/maximum-subarray/",
     "platform": "LeetCode",
@@ -824,7 +824,7 @@
   {
     "id": "Arrays-24",
     "topic": "Arrays",
-    "section": "FAQs(Hard)",
+    "section": "Kadane and Subarray Sums",
     "title": "Maximum Product Subarray",
     "url": "https://leetcode.com/problems/maximum-product-subarray/",
     "platform": "LeetCode",
@@ -4458,6 +4458,96 @@
     "difficulty": "Medium"
   },
   {
+    "id": "gfg-702113",
+    "topic": "Linked-List",
+    "section": "Circular Linked Lists",
+    "title": "Length of Circular Linked List",
+    "url": "https://www.geeksforgeeks.org/problems/length-of-circular-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Basic"
+  },
+  {
+    "id": "gfg-700564",
+    "topic": "Linked-List",
+    "section": "Circular Linked Lists",
+    "title": "Circular Linked List Traversal",
+    "url": "https://www.geeksforgeeks.org/problems/circular-linked-list-traversal/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Basic"
+  },
+  {
+    "id": "gfg-700130",
+    "topic": "Linked-List",
+    "section": "Circular Linked Lists",
+    "title": "Split Linked List Into Halves",
+    "url": "https://www.geeksforgeeks.org/problems/split-a-circular-linked-list-into-two-halves/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "gfg-909928",
+    "topic": "Linked-List",
+    "section": "Circular Linked Lists",
+    "title": "Reverse Circular Linked List",
+    "url": "https://www.geeksforgeeks.org/problems/reverse-the-circular-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "gfg-700191",
+    "topic": "Linked-List",
+    "section": "Sorting, Merging & Segregating",
+    "title": "Intersection Sorted Linked Lists",
+    "url": "https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-linked-lists/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "gfg-700534",
+    "topic": "Linked-List",
+    "section": "Sorting, Merging & Segregating",
+    "title": "Union of Two Linked Lists",
+    "url": "https://www.geeksforgeeks.org/problems/union-of-two-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "gfg-700124",
+    "topic": "Linked-List",
+    "section": "Sorting, Merging & Segregating",
+    "title": "Quick Sort on Linked List",
+    "url": "https://www.geeksforgeeks.org/problems/quick-sort-on-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "gfg-700125",
+    "topic": "Linked-List",
+    "section": "Sorting, Merging & Segregating",
+    "title": "Remove Duplicates from Linked List",
+    "url": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-an-unsorted-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "gfg-700538",
+    "topic": "Linked-List",
+    "section": "Doubly Linked Lists (DLL)",
+    "title": "Merge Sort on Doubly Linked List",
+    "url": "https://www.geeksforgeeks.org/problems/merge-sort-on-doubly-linked-list/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "lc-design-browser-history",
+    "topic": "Linked-List",
+    "section": "Doubly Linked Lists (DLL)",
+    "title": "Design Browser History",
+    "url": "https://leetcode.com/problems/design-browser-history/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
     "id": "lc-remove-all-adjacent-duplicates-in-string",
     "topic": "Stack / Queues",
     "section": "Parentheses & String Parsing",
@@ -4905,6 +4995,15 @@
     "title": "Max Sum Square Sub-Matrix of Size k",
     "url": "https://www.geeksforgeeks.org/problems/coins-of-geekland--141631/1",
     "platform": "GeeksforGeeks",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "lc-maximum-sum-circular-subarray",
+    "topic": "Arrays",
+    "section": "Kadane and Subarray Sums",
+    "title": "Maximum Sum Circular Subarray",
+    "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+    "platform": "LeetCode",
     "difficulty": "Medium"
   },
   {

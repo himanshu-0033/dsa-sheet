@@ -2,7 +2,7 @@
 
 Himanshu’s personal A2Z DSA practice sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
 
-The catalog contains 597 distinct practice destinations across 20 topics, with 366 free LeetCode questions and 231 public GeeksforGeeks exercises. It combines the A2Z topic sequence with the supplied practice spreadsheet. The question titles and difficulties follow the linked judges. The sheet excludes lessons and subscription-only links.
+The catalog contains 608 distinct practice destinations across 20 topics, with 368 free LeetCode questions and 240 public GeeksforGeeks exercises. It combines the A2Z topic sequence with the supplied practice spreadsheet. The question titles and difficulties follow the linked judges. The sheet excludes lessons and subscription-only links.
 
 After solving a question on either platform, check its box on the sheet. Overall, topic and section counts update immediately. Completed questions and bookmarks persist in the same browser on the same site address.
 
@@ -13,3 +13,7 @@ From the repository root run `python -m http.server 8000` and open http://localh
 ## Host on Vercel
 
 Import this GitHub repository into Vercel, keep the repository root as the root directory, and deploy. The included Vercel configuration serves the static files directly. No environment variables or dependencies are required.
+
+## Study roadmap
+
+Open Study roadmap to practice by phase and pattern, draw up to ten unfinished questions, or save a short revision note for a pattern. Notes and progress use browser storage.

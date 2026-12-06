@@ -25,7 +25,7 @@ let view = 'all';
 let catalog = [];
 let groups = new Map();
 let lastAccordionView;
-const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed'};
+const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed', roadmap:'Study roadmap'};
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function updateState(group, id, on) {
   state = readState();
@@ -66,14 +66,101 @@ function row(p) {
   const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
   return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
+const inTopic = (...names) => p => names.includes(p.topic);
+const inSection = (topic, pattern) => p => p.topic === topic && pattern.test(p.section);
+const phases = [
+  [
+    ['Arrays', inTopic('Arrays'), 'Trace indices on a small input. Check where an in-place write might overwrite a value you still need.'],
+    ['Strings', inTopic('Strings (Basic and Medium)', 'Strings (Advanced Algo)'), 'Compare characters and their counts. Decide whether their order matters.'],
+    ['Hashing', inTopic('Hashing'), 'Look for repeated membership or frequency checks. Write down the key and the value you need for each lookup.'],
+    ['Two pointers', inSection('Sliding Window / 2 Pointer', /two pointers/i), 'On sorted input, test which pointer can move without skipping a valid pair.'],
+    ['Prefix sums', inSection('Arrays', /prefix sum/i), 'For repeated range sums, store a running total. A range sum is the difference between two prefix totals.'],
+    ['Kadane and subarrays', inSection('Arrays', /kadane/i), 'For a best contiguous sum, track the best answer ending here. Decide whether to extend the previous segment or start over.'],
+    ['Sliding window', inSection('Sliding Window / 2 Pointer', /window/i), 'For a contiguous range, identify what enters and leaves. Decide whether its length is fixed or must change to restore a constraint.'],
+    ['Searching and binary search', inTopic('Binary Search'), 'Find a sorted range or a monotone yes/no test. Trace both boundaries when the answer is at an endpoint.'],
+    ['Stacks', inSection('Stack / Queues', /stack|parenthe|infix|^implementation$/i), 'Use the most recent unresolved item for nesting or next-greater questions. Trace the push and pop order.'],
+    ['Queues and deques', inSection('Stack / Queues', /queue|deque/i), 'Use FIFO for arrival order. For a window maximum, track which candidates can be discarded from each end.'],
+    ['Linked lists', inTopic('Linked-List'), 'Draw the links before changing them. On a circular list, trace the stopping condition for one node and two nodes.'],
+    ['Trees', inTopic('Binary Trees','Binary Search Trees'), 'Choose level order for layers, or depth first when each subtree must return a result.']
+  ],
+  [
+    ['Recursion', inTopic('Recursion'), 'Write the base case and one smaller subproblem. Trace the call stack before adding branches.'],
+    ['Backtracking', inSection('Recursion', /backtracking|permutations|combinations|subsequence|subset/i), 'For each choice, describe how to make it, explore it and undo it. Check whether duplicate choices create the same result.'],
+    ['Heaps', inTopic('Heaps'), 'When only the next extreme or the best k items matter, decide which item belongs at the root.'],
+    ['Tries', inTopic('Tries'), 'For shared prefixes, trace one character per edge and mark where a complete word ends.'],
+    ['Greedy', inTopic('Greedy Algorithms'), 'State the local choice. Try to exchange it with the first choice of an optimal solution.'],
+    ['Intervals', inSection('Greedy Algorithms', /interval|schedul/i), 'Sort by start for merging or by finish for scheduling. Decide how touching endpoints are treated.'],
+    ['Graphs', inTopic('Graphs'), 'Trace a traversal from one vertex. Check disconnected components, visited state and edge direction.'],
+    ['Advanced graphs', inSection('Graphs', /shortest|spanning|topolog|union|advanced|hard|additional/i), 'Separate prerequisite ordering, shortest paths and connectivity. Each needs a different invariant.'],
+    ['1D dynamic programming', inSection('Dynamic Programming', /1d dp|^lis$|increasing subsequence/i), 'Define one state per position or amount. Write its dependencies before choosing the fill order.'],
+    ['2D dynamic programming', inSection('Dynamic Programming', /2d|grids|strings|knapsack|subsequence|stocks|mcm/i), 'Name both coordinates of the state, draw the base row or column, and trace the first transition.'],
+    ['Bit manipulation', inTopic('Bit Manipulation'), 'Trace a small number in binary. Identify which bits must be tested, toggled or counted.']
+  ]
+];
+let currentStep = phases[0][0];
+let practiceSet = null;
+function stepNoteKey() { return key + '.roadmap-note.' + currentStep[0]; }
+function selectStep(step) {
+  currentStep = step;
+  practiceSet = null;
+  byId('search').value = '';
+  byId('revisionFilter').value = 'all';
+  lastAccordionView = undefined;
+  byId('stepName').textContent = step[0];
+  byId('stepCue').textContent = step[2];
+  try { byId('studyNote').value = localStorage.getItem(stepNoteKey()) || ''; }
+  catch { byId('studyNote').value = ''; }
+  document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed',String(b.textContent === step[0])));
+  render();
+}
+phases.forEach((steps, index) => {
+  const phase = document.createElement('section');
+  const heading = document.createElement('h3');
+  heading.textContent = index === 0 ? 'Phase 1 · Foundations' : 'Phase 2 · Algorithms';
+  phase.append(heading);
+  for (const step of steps) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.step = step[0];
+    button.textContent = step[0];
+    button.addEventListener('click', () => selectStep(step));
+    phase.append(button);
+  }
+  byId('phaseLists').append(phase);
+});
+byId('studyNote').addEventListener('input', e => {
+  try { localStorage.setItem(stepNoteKey(), e.target.value); }
+  catch { document.querySelector('footer span').textContent = 'Browser storage unavailable'; }
+});
+byId('drawSet').addEventListener('click', () => {
+  const pool = catalog.filter(p => currentStep[1](p) && !state.done.has(p.id) && !state.revision[p.id]);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  practiceSet = new Set(pool.slice(0,10).map(p => p.id));
+  byId('search').value = '';
+  byId('revisionFilter').value = 'all';
+  lastAccordionView = undefined;
+  render();
+});
+byId('allStep').addEventListener('click', () => selectStep(currentStep));
+
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
 function render() {
   progress();
   const term = byId('search').value.trim().toLowerCase();
   const revisionFilter = byId('revisionFilter').value;
+  const studying = view === 'roadmap';
+  if (studying) {
+    const questions = catalog.filter(currentStep[1]);
+    byId('allStep').hidden = practiceSet === null;
+    byId('stepProgress').textContent = tally(questions) + ' completed' + (practiceSet ? ' · ' + practiceSet.size + ' questions drawn' : '');
+    byId('viewTitle').textContent = practiceSet ? 'Practice set' : 'Pattern questions';
+  }
   const hasQuery = !!term || revisionFilter !== 'all';
   const filtered = hasQuery || view !== 'all';
-  const context = JSON.stringify([view, term, revisionFilter]);
+  const context = JSON.stringify([view, term, revisionFilter, studying && currentStep[0]]);
   const sameView = context === lastAccordionView;
   const openTopic = document.querySelector('.topic[open]')?.dataset.topic;
   const openSections = new Set(Array.from(document.querySelectorAll('.section[open]'), el => el.dataset.section));
@@ -84,7 +171,7 @@ function render() {
     let body = '', items = [], sectionIndex = 0;
     for (const [section, rows] of sections) {
       const sid = index + '-' + (++sectionIndex);
-      const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
+      const visible = rows.filter(p => (revisionFilter === 'all' || (state.revision[p.id] || '') === revisionFilter) && (studying ? currentStep[1](p) && (!practiceSet || practiceSet.has(p.id)) : view === 'all' || state[view].has(p.id)) && (topic + ' ' + section + ' ' + p.title).toLowerCase().includes(term));
       if (!visible.length) continue;
       items.push(...visible);
       const expandSection = sameView ? openSections.has(sid) : hasQuery && !body;
@@ -95,7 +182,7 @@ function render() {
     const expandTopic = sameView ? openTopic === String(index) : hasQuery && !html;
     html += '<details class="topic" name="practice-topics" data-topic="' + index + '" ' + (expandTopic ? 'open' : '') + '><summary><span class="num">' + String(index).padStart(2,'0') + '</span>' + escapeText(topic) + '<span class="count">' + tally([...sections.values()].flat()) + '</span></summary>' + body + '</details>';
   }
-  const empty = revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
+  const empty = studying && practiceSet?.size === 0 ? 'You have completed or marked every question in this pattern.' : revisionFilter !== 'all' ? 'No questions match this revision filter.' : term ? 'No questions match your search.' : view === 'saved' ? 'Bookmark a question to revisit it here.' : 'Check off a question to see it here.';
   byId('topics').innerHTML = html || '<div class="empty">' + empty + '</div>';
   byId('results').textContent = filtered && matches ? matches + (matches === 1 ? ' matching question' : ' matching questions') : '';
 }
@@ -131,10 +218,11 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
     el.setAttribute('aria-pressed', String(el === button));
   });
   byId('viewTitle').textContent = names[view];
+  byId('roadmap').hidden = view !== 'roadmap';
   byId('crumb').textContent = view === 'all' ? 'Practice sheet' : names[view];
   byId('search').value = '';
   byId('revisionFilter').value = 'all';
-  render();
+  if (view === 'roadmap') selectStep(currentStep); else render();
 }));
 byId('revisionFilter').addEventListener('change', render);
 byId('search').addEventListener('input', render);

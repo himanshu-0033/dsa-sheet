@@ -11,3 +11,10 @@
 #revisionFilter{margin-left:auto}.listhead{flex-wrap:wrap}.row label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:1050px){.row{flex-wrap:wrap}}
 @media(max-width:700px){.row .revision{grid-column:2;grid-row:3;justify-self:start}.listhead .search{flex-basis:100%}}
+
+#roadmap{margin:0 0 25px}.roadmap-phases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roadmap-phases section,.study-step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.roadmap-phases h3,.study-step h2{margin:0 0 10px}.roadmap-phases button,.study-actions button{font:inherit;font-size:.88rem;background:#232428;border:1px solid #424349;border-radius:7px;padding:6px 10px;margin:3px;color:var(--text)}
+.roadmap-phases button[aria-pressed=true],.study-actions button:first-child{border-color:#ae7155;color:#ffc4a7;background:#382b25}
+.study-step{margin-top:12px}.study-step p{color:var(--dim);margin:0 0 10px}.study-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.study-actions span,.study-step label{font-size:.88rem;color:var(--dim)}.study-step label{display:block;margin:14px 0 4px}.study-step textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;resize:vertical}
+@media(max-width:760px){.roadmap-phases{grid-template-columns:1fr}nav{flex-wrap:wrap}}
