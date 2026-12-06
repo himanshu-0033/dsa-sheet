@@ -5413,6 +5413,24 @@
     "difficulty": "Hard"
   },
   {
+    "id": "lc-find-the-length-of-the-longest-common-prefix",
+    "topic": "Tries",
+    "section": "Implementation & String Search",
+    "title": "Find the Length of the Longest Common Prefix",
+    "url": "https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "lc-longest-common-suffix-queries",
+    "topic": "Tries",
+    "section": "Implementation & String Search",
+    "title": "Longest Common Suffix Queries",
+    "url": "https://leetcode.com/problems/longest-common-suffix-queries/",
+    "platform": "LeetCode",
+    "difficulty": "Hard"
+  },
+  {
     "id": "lc-contains-duplicate",
     "topic": "Hashing",
     "section": "Hashmap Fundamentals",
@@ -5474,6 +5492,15 @@
     "url": "https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/",
     "platform": "LeetCode",
     "difficulty": "Medium"
+  },
+  {
+    "id": "lc-smallest-missing-integer-greater-than-sequential-prefix-sum",
+    "topic": "Hashing",
+    "section": "Hashmap Fundamentals",
+    "title": "Smallest Missing Integer Greater Than Sequential Prefix Sum",
+    "url": "https://leetcode.com/problems/smallest-missing-integer-greater-than-sequential-prefix-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
   },
   {
     "id": "lc-group-anagrams",
