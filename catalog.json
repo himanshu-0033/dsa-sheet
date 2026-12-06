@@ -4104,6 +4104,18 @@
     ]
   },
   {
+    "id": "lc-maximum-difference-between-even-and-odd-frequency-ii",
+    "topic": "Strings (Advanced Algo)",
+    "section": "Prefix Counts and Parity",
+    "title": "Maximum Difference Between Even and Odd Frequency II",
+    "url": "https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Prefix aggregates"
+    ]
+  },
+  {
     "id": "Maths-653",
     "topic": "Maths",
     "section": "Sieve of Eratosthenes",
@@ -5193,6 +5205,15 @@
     "difficulty": "Easy"
   },
   {
+    "id": "lc-find-all-lonely-numbers-in-the-array",
+    "topic": "Hashing",
+    "section": "Hashmap Fundamentals",
+    "title": "Find All Lonely Numbers in the Array",
+    "url": "https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
     "id": "lc-group-anagrams",
     "topic": "Hashing",
     "section": "Intermediate Hashmap Problems",
@@ -5563,6 +5584,24 @@
     ]
   },
   {
+    "id": "lc-maximum-frequency-of-an-element-after-performing-operations-i",
+    "topic": "Arrays",
+    "section": "Difference Arrays and Sweep Line",
+    "title": "Maximum Frequency of an Element After Performing Operations I",
+    "url": "https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "lc-maximum-frequency-of-an-element-after-performing-operations-ii",
+    "topic": "Arrays",
+    "section": "Difference Arrays and Sweep Line",
+    "title": "Maximum Frequency of an Element After Performing Operations II",
+    "url": "https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Hard"
+  },
+  {
     "id": "lc-two-sum-ii-input-array-is-sorted",
     "topic": "Sliding Window / 2 Pointer",
     "section": "Two Pointers Basics",
@@ -5674,6 +5713,31 @@
     "url": "https://leetcode.com/problems/maximum-erasure-value/",
     "platform": "LeetCode",
     "difficulty": "Medium"
+  },
+  {
+    "id": "lc-longest-nice-subarray",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Variable Size Sliding Window",
+    "title": "Longest Nice Subarray",
+    "url": "https://leetcode.com/problems/longest-nice-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
+  },
+  {
+    "id": "lc-apply-operations-to-maximize-frequency-score",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Variable Size Sliding Window",
+    "title": "Apply Operations to Maximize Frequency Score",
+    "url": "https://leetcode.com/problems/apply-operations-to-maximize-frequency-score/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "drills": [
+      "Variable windows",
+      "Prefix aggregates"
+    ]
   },
   {
     "id": "gfg-704976",
