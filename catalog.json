@@ -5626,6 +5626,15 @@
     ]
   },
   {
+    "id": "lc-maximum-enemy-forts-that-can-be-captured",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Two Pointers Basics",
+    "title": "Maximum Enemy Forts That Can Be Captured",
+    "url": "https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
     "id": "lc-maximum-average-subarray-i",
     "topic": "Sliding Window / 2 Pointer",
     "section": "Fixed Size Slding Window",
@@ -5666,6 +5675,18 @@
     "url": "https://leetcode.com/problems/minimum-consecutive-cards-to-pick-up/",
     "platform": "LeetCode",
     "difficulty": "Medium"
+  },
+  {
+    "id": "lc-minimum-recolors-to-get-k-consecutive-black-blocks",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Fixed Size Slding Window",
+    "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+    "url": "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Fixed windows"
+    ]
   },
   {
     "id": "lc-find-all-anagrams-in-a-string",
@@ -5737,6 +5758,30 @@
     "drills": [
       "Variable windows",
       "Prefix aggregates"
+    ]
+  },
+  {
+    "id": "lc-longest-subarray-of-1s-after-deleting-one-element",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Variable Size Sliding Window",
+    "title": "Longest Subarray of 1's After Deleting One Element",
+    "url": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
+    ]
+  },
+  {
+    "id": "lc-maximize-the-confusion-of-an-exam",
+    "topic": "Sliding Window / 2 Pointer",
+    "section": "Variable Size Sliding Window",
+    "title": "Maximize the Confusion of an Exam",
+    "url": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Variable windows"
     ]
   },
   {

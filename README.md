@@ -2,7 +2,7 @@
 
 Himanshu’s personal A2Z DSA practice sheet. Open a topic and section to practice, search by title or topic, bookmark entries, and check off completed work. Progress is stored in the browser for each site address.
 
-The catalog contains 650 distinct practice destinations across 20 topics, with 403 free LeetCode questions and 247 public GeeksforGeeks exercises. It combines the A2Z topic sequence with the supplied practice spreadsheet. The question titles and difficulties follow the linked judges. The sheet excludes lessons and subscription-only links.
+The catalog contains 654 distinct practice destinations across 20 topics, with 407 free LeetCode questions and 247 public GeeksforGeeks exercises. It combines the A2Z topic sequence with the supplied practice spreadsheet. The question titles and difficulties follow the linked judges. The sheet excludes lessons and subscription-only links.
 
 After solving a question on either platform, check its box on the sheet. Overall, topic and section counts update immediately. Completed questions and bookmarks persist in the same browser on the same site address.
 
