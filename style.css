@@ -22,3 +22,26 @@
 .study-guides{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 12px;padding:12px 18px}.study-guides summary{justify-content:space-between}.study-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 20px;padding:0;list-style:none}.study-guides a{color:var(--orange)}.roadmap-phases section:last-child{grid-column:1/-1}
 
 .container-hint{display:block;margin-top:4px;color:var(--dim);font-size:.84rem;line-height:1.45}.container-hint code{color:var(--text);font-size:.9em}
+
+#dashboard svg.solveTrend{display:block;width:100%;height:auto;margin-top:24px}.solveTrend text{fill:var(--text);font:12px system-ui;text-anchor:middle}.difficultyPie,.emptyPie{width:116px;aspect-ratio:1;border-radius:50%;margin:14px auto}.emptyPie{display:grid;place-items:center;border:1px dashed #686970;font-size:.82rem;color:var(--dim)}.legendDot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+
+.dashMetrics, .dashGrid { display: grid; gap: 16px; margin: 24px 0; }
+.dashMetrics { grid-template-columns: repeat(auto-fit, minmax(125px,1fr)); }
+.dashGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.dashMetrics > div, .dashGrid > section { padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.dashMetrics strong { display: block; font-size: 1.6rem; }
+.statrow { display: flex; justify-content: space-between; padding: 6px 0; }
+#dashboard footer { justify-content: center; align-items: center; gap: 18px; }
+#dashboard footer a { color: var(--dim); }
+.profileLinks { display: flex; gap: 12px; }
+.profileLinks a { display: grid; place-items: center; min-width: 44px; height: 44px; }
+.profileLinks svg { width: 24px; height: 24px; fill: currentColor; }
+@media (max-width: 700px) {
+  aside nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  aside nav button, .search, #revisionFilter { min-height: 44px; }
+  .dashGrid { grid-template-columns: 1fr; }
+}
+
+button.profile { background: transparent; border-width: 1px 0 0; border-style: solid; border-color: var(--line); color: inherit; font-family: inherit; text-align: left; }
+button.profile, button.avatar { cursor: pointer; }
+button.profile:hover small, button.avatar:hover { color: var(--orange); }

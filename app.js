@@ -17,23 +17,27 @@ function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(key)) || {};
     const restore = ids => new Set((ids || []).map(id => legacyIds.get(id) || id));
-    return {done: restore(state.done), saved: restore(state.saved), revision: state.revision || {}};
-  } catch { return {done: new Set(), saved: new Set(), revision: {}}; }
+    return {done: restore(state.done), saved: restore(state.saved), revision: state.revision || {}, completedAt: state.completedAt || {}};
+  } catch { return {done: new Set(), saved: new Set(), revision: {}, completedAt: {}}; }
 }
 let state = readState();
 let view = 'all';
 let catalog = [];
 let groups = new Map();
 let lastAccordionView;
-const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed', roadmap:'Study roadmap'};
+const names = {all:'Practice topics', saved:'Bookmarks', done:'Completed', roadmap:'Study roadmap', dashboard:'Practice dashboard'};
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function updateState(group, id, on) {
   state = readState();
+  if (group === 'done') {
+    if (on) state.completedAt[id] ??= new Date().toISOString();
+    else delete state.completedAt[id];
+  }
   if (group === 'revision') {
     if (on) state.revision[id] = on; else delete state.revision[id];
   } else if (on) state[group].add(id); else state[group].delete(id);
   try {
-    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved], revision:state.revision}));
+    localStorage.setItem(key, JSON.stringify({done:[...state.done], saved:[...state.saved], revision:state.revision, completedAt:state.completedAt}));
   } catch { document.querySelector('footer span').textContent = 'Browser storage unavailable'; }
 }
 function progress() {
@@ -64,9 +68,9 @@ function row(p) {
     : '';
   const primary = p.platform;
   const level = difficultyStars[p.difficulty];
-  const stars = '★'.repeat(level) + '☆'.repeat(4 - level);
+  const stars = 'â˜…'.repeat(level) + 'â˜†'.repeat(4 - level);
   const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
-  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
+  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' Â· ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
   return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + containerHint + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 const inTopic = (...names) => p => names.includes(p.topic);
@@ -202,7 +206,7 @@ function selectStep(step) {
 phases.forEach((steps, index) => {
   const phase = document.createElement('section');
   const heading = document.createElement('h3');
-  heading.textContent = ['Phase 1 · Foundations', 'Phase 2 · Algorithms', 'Array and string pattern drills'][index];
+  heading.textContent = ['Phase 1 Â· Foundations', 'Phase 2 Â· Algorithms', 'Array and string pattern drills'][index];
   phase.append(heading);
   for (const step of steps) {
     const button = document.createElement('button');
@@ -233,15 +237,51 @@ byId('drawSet').addEventListener('click', () => {
 byId('allStep').addEventListener('click', () => selectStep(currentStep));
 
 function tally(items) { return items.filter(p => state.done.has(p.id)).length + ' / ' + items.length; }
+function drawDashboard() {
+  const solved=catalog.filter(p=>state.done.has(p.id));
+  const metric=(label,value)=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>';
+  const colors={Basic:"#72d7bc",Easy:"#78aafa",Medium:"#ffc069",Hard:"#e68aa9"};
+  const slices=[];
+  let cumulative=0;
+  const rows=Object.entries(difficultyStars).map(([level,stars])=>{
+    const count=solved.filter(p=>p.difficulty===level).length;
+    const available=catalog.filter(p=>p.difficulty===level).length;
+    if(count){
+      const start=cumulative;
+      cumulative+=100*count/solved.length;
+      slices.push(colors[level]+' '+start+'% '+cumulative+'%');
+    }
+    return '<div class="statrow"><strong><i class="legendDot" style="background:'+colors[level]+'"></i>'+level+' '+ '&#9733;'.repeat(stars)+'</strong><span>'+count+' / '+available+'</span></div>';
+  }).join('');
+  const days=Array.from({length:7},(_,index)=>{
+    const date=new Date();
+    date.setDate(date.getDate()-6+index);
+    const count=solved.filter(p=>new Date(state.completedAt[p.id]).toDateString()===date.toDateString()).length;
+    return {label:date.toLocaleDateString(undefined,{weekday:'short'}),count};
+  });
+  const peak=Math.max(1,...days.map(day=>day.count));
+  const points=days.map((day,i)=>({...day,x:30+i*52,y:142-105*day.count/peak}));
+  const labels=points.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#ff996b"/><text x="'+p.x+'" y="'+(p.y-10)+'">'+p.count+'</text><text x="'+p.x+'" y="170">'+p.label+'</text>').join('');
+  const chart='<svg class="solveTrend" viewBox="0 0 372 184" role="img" aria-label="'+days.map(d=>d.label+' '+d.count+' solved').join(', ')+'"><path d="M30 37H342 M30 90H342 M30 142H342" stroke="#424348"/><polyline fill="none" stroke="#ff996b" stroke-width="3" points="'+points.map(p=>p.x+','+p.y).join(' ')+'"/>'+labels+'</svg>';
+  const pie=slices.length ? '<div class="difficultyPie" role="img" aria-label="Solved question distribution by difficulty" style="background:conic-gradient('+slices.join(',')+')"></div>' : '<div class="emptyPie">No solves yet</div>';
+  byId('analytics').innerHTML='<div class="dashMetrics">'+metric('Questions solved',solved.length+' / '+catalog.length)+metric('Bookmarked',state.saved.size)+metric('Overall completion',byId('pct').textContent)+'</div><div class="dashGrid"><section><h2>Daily solves</h2><p>Questions completed in the last 7 days</p>'+chart+'</section><section><h2>Solved by difficulty</h2>'+pie+rows+'</section></div>';
+}
 function render() {
   progress();
+  const dashboardOpen = view === 'dashboard';
+  byId('dashboard').hidden = !dashboardOpen;
+  byId('practiceContent').hidden = dashboardOpen;
+  if (dashboardOpen) {
+    drawDashboard();
+    return;
+  }
   const term = byId('search').value.trim().toLowerCase();
   const revisionFilter = byId('revisionFilter').value;
   const studying = view === 'roadmap';
   if (studying) {
     const questions = catalog.filter(currentStep[1]);
     byId('allStep').hidden = practiceSet === null;
-    byId('stepProgress').textContent = tally(questions) + ' completed' + (practiceSet ? ' · ' + practiceSet.size + ' questions drawn' : '');
+    byId('stepProgress').textContent = tally(questions) + ' completed' + (practiceSet ? ' Â· ' + practiceSet.size + ' questions drawn' : '');
     byId('viewTitle').textContent = practiceSet ? 'Practice set' : 'Pattern questions';
   }
   const hasQuery = !!term || revisionFilter !== 'all';
@@ -300,8 +340,8 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
   view = button.dataset.view;
   lastAccordionView = undefined;
   document.querySelectorAll('[data-view]').forEach(el => {
-    el.classList.toggle('active', el === button);
-    el.setAttribute('aria-pressed', String(el === button));
+    el.classList.toggle('active', el.dataset.view === view);
+    el.setAttribute('aria-pressed', String(el.dataset.view === view));
   });
   byId('viewTitle').textContent = names[view];
   byId('roadmap').hidden = view !== 'roadmap';
@@ -309,10 +349,20 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
   byId('search').value = '';
   byId('revisionFilter').value = 'all';
   if (view === 'roadmap') selectStep(currentStep); else render();
+  if (view === 'dashboard') byId('profileTitle').focus();
 }));
 byId('revisionFilter').addEventListener('change', render);
 byId('search').addEventListener('input', render);
 window.addEventListener('storage', e => { if (!e.key || e.key === key) { state = readState(); render(); } });
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
+  if (event.target.isContentEditable || event.target.closest('input, textarea, select, dialog')) return;
+  const search = byId('search');
+  if (!search.getClientRects().length) return;
+  event.preventDefault();
+  search.focus();
+});
+
 async function start() {
   const response = await fetch('catalog.json');
   if (!response.ok) throw Error('Catalog unavailable');
